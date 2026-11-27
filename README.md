@@ -9,9 +9,19 @@ A single-page static site. No build step.
 ## Add your photo
 Save a portrait (roughly 4:5, at least 600 px wide) as `assets/profile.jpg`. It appears in the hero automatically; until then your initials show.
 
+## Research help and collaboration
+The "Research help" and "Collaborate" buttons open a short form (name, email or phone, message) that is emailed to you the same way as CV requests.
+
+## CV requests
+The "Download CV" button asks visitors for their name and an email or phone number before showing the CV.
+Their details are emailed to sachinsharmace@gmail.com through FormSubmit (formsubmit.co, free, no account).
+The very first request triggers a one-time "Activate form" email from FormSubmit: click the link in it, or later requests won't reach you.
+To use a different inbox, change FORM_ENDPOINT near the bottom of index.html.
+The CV lives at an unlisted file name (assets/cv-sachin-sharma-8f3k2q.pdf) so it isn't easy to guess; this is a polite gate, not real security.
+
 ## Deploy to GitHub Pages
 Replace the files in the root of the `onsachinsharma.github.io` repository with these files and commit.
-Delete the old `styles.css` and `script.js`; they are no longer used.
+Delete the old `styles.css`, `script.js` and `assets/Sachin_Sharma_CV.pdf` (the old public CV link); they are no longer used.
 
 ## Custom domain later
 Add a file named `CNAME` containing your domain (e.g. `sachinsharma.com`), point the domain's DNS at GitHub Pages,

@@ -131,6 +131,37 @@ section+section{border-top:1px solid var(--line)}
 .sec>h2{font-size:clamp(26px,3vw,30px);font-weight:700;color:var(--head);line-height:1.2;margin-bottom:28px}
 .sec>h2::after{content:"";display:block;width:48px;height:3px;border-radius:2px;background:var(--acc);margin-top:14px}
 
+dialog{border:0;border-radius:12px;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink);background:var(--bg);box-shadow:0 30px 60px -20px rgba(15,35,80,.5)}
+dialog::backdrop{background:rgba(15,23,42,.45)}
+dialog h2{font-size:22px;color:var(--head);margin:0 0 6px}
+.dl-sub{margin:0 0 18px;color:var(--mute);font-size:14px}
+dialog label{display:block;font-size:13.5px;font-weight:600;color:var(--head);margin-bottom:12px}
+dialog input{display:block;width:100%;margin-top:5px;font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+dialog input:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+.opt{font-weight:400;color:var(--mute)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.dl-err{color:var(--red);font-size:13.5px;margin:0 0 10px}
+.dl-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.dl-actions .btn{min-height:40px;font-size:14px}
+
+.btns2{margin-top:10px}
+.contact{grid-template-columns:1fr!important;gap:10px}
+.contact a{display:flex!important;align-items:baseline;gap:16px;padding:14px 18px!important}
+.contact small{width:120px;flex:none}
+.mail a{padding-right:80px!important}
+.copy{top:50%!important;transform:translateY(-50%)}
+@media(max-width:600px){.contact a{flex-direction:column;gap:2px}}
+.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.ask{display:flex;gap:14px;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:var(--navy);color:#fff;border:0;border-radius:10px;padding:18px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.ask+.ask{background:var(--bg);color:var(--navy);border:1.5px solid var(--navy)}
+.ask:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(15,35,80,.5)}
+.ask svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.ask b{display:block;font-size:16px;margin-bottom:3px}.ask small{display:block;font-size:13px;opacity:.8;line-height:1.45}
+dialog textarea{display:block;width:100%;margin-top:5px;font:16px/1.5 var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+dialog textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+button.btn{font-family:var(--sans);cursor:pointer}
+@media(max-width:600px){.asks{grid-template-columns:1fr}}
+
 .news{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .news li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:20px}
 .news time{color:var(--mute);font-size:14.5px;white-space:nowrap;padding-top:1px}
@@ -203,8 +234,12 @@ section+section{border-top:1px solid var(--line)}
     <div class="tagline"><b>Ultra-low-power analog and mixed-signal CMOS design</b> for implantable biomedical devices, from amplifiers, references and regulators to the digital control and telemetry of a pacemaker system-on-chip.</div>
     <div class="btns">
      <a class="btn primary" href="#research">View research <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg></a>
-     <a class="btn" href="assets/Sachin_Sharma_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg> Download CV (PDF)</a>
+     <a class="btn" href="#cv" data-cv><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg> Download CV (PDF)</a>
      <a class="btn ghost" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg> Contact</a>
+    </div>
+    <div class="btns btns2">
+     <button type="button" class="btn" data-form="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.1"/></svg> Research help</button>
+     <button type="button" class="btn" data-form="collab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M11 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/></svg> Collaborate</button>
     </div>
     <div class="profiles">
      <a href="https://scholar.google.com/citations?hl=en&amp;user=GB6ijqcAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
@@ -347,6 +382,10 @@ section+section{border-top:1px solid var(--line)}
   <h2>Contact</h2>
   <div>
    <p style="margin:0 0 20px;max-width:40em">I am glad to hear about research collaborations, academic discussions and opportunities in analog and mixed-signal design.</p>
+   <div class="asks">
+    <button type="button" class="ask" data-form="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.1"/></svg><span><b>Get help with research</b><small>Questions on analog/mixed-signal design, Cadence, LDOs, bandgaps or RISC-V</small></span></button>
+    <button type="button" class="ask" data-form="collab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M11 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/></svg><span><b>Propose a collaboration</b><small>Joint research, papers, projects or academic partnerships</small></span></button>
+   </div>
    <div class="contact">
     <div class="mail"><a href="mailto:sachinsharmace@gmail.com"><small>Email</small><span>sachinsharmace@gmail.com</span></a><button type="button" class="copy" data-copy="sachinsharmace@gmail.com" aria-label="Copy email address">Copy</button></div>
     <a href="mailto:2023ree2021@iitjammu.ac.in"><small>Institute email</small><span>2023ree2021@iitjammu.ac.in</span></a>
@@ -355,6 +394,32 @@ section+section{border-top:1px solid var(--line)}
   </div>
  </div></section>
 </main>
+<dialog id="cvdlg" aria-labelledby="cvdlg-t">
+ <form id="cvform" novalidate>
+  <h2 id="cvdlg-t">Request my CV</h2>
+  <p class="dl-sub">Please leave your name and an email address or phone number. Your details go only to me.</p>
+  <label>Name<input name="name" autocomplete="name" required></label>
+  <label>Email<input name="email" type="email" autocomplete="email" inputmode="email"></label>
+  <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+  <label>Organisation <span class="opt">(optional)</span><input name="organisation" autocomplete="organization"></label>
+  <label class="msg" hidden><span class="msg-l">Message</span><textarea name="message" rows="4"></textarea></label>
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="dl-err" role="alert" hidden></p>
+  <div class="dl-actions">
+   <button type="button" class="btn" data-close>Cancel</button>
+   <button type="submit" class="btn primary">Get CV</button>
+  </div>
+ </form>
+ <div id="cvdone" hidden>
+  <h2>Thank you</h2>
+  <p class="dl-sub" id="done-sub">Your CV is ready.</p>
+  <div class="dl-actions">
+   <button type="button" class="btn" data-close>Close</button>
+   <a class="btn primary" id="cvlink" href="assets/cv-sachin-sharma-8f3k2q.pdf" target="_blank" rel="noopener">Open CV (PDF)</a>
+  </div>
+ </div>
+</dialog>
+
 
 <footer><div class="wrap"><span>© <span id="year">2026</span> Sachin Sharma · Last updated November 2026</span><a href="#top">Back to top</a></div></footer>
 
@@ -374,6 +439,50 @@ section+section{border-top:1px solid var(--line)}
   catch (e) { b.textContent = 'Select and copy'; }
   setTimeout(() => b.textContent = 'Copy', 1800);
  }));
+
+ // CV request: visitor leaves an email or phone, which is emailed to Sachin via FormSubmit, then the CV link appears.
+ const FORM_ENDPOINT = 'https://formsubmit.co/ajax/sachinsharmace@gmail.com';
+ const dlg = document.getElementById('cvdlg'), form = document.getElementById('cvform'), done = document.getElementById('cvdone'), err = form.querySelector('.dl-err');
+ const MODES = {
+  cv: { t: 'Request my CV', sub: 'Please leave your name and an email address or phone number. Your details go only to me.', btn: 'Get CV', subj: 'CV request', msg: false, done: 'Your CV is ready.' },
+  help: { t: 'Get help with research', sub: 'Tell me what you are working on and where you are stuck. I will reply by email or phone.', btn: 'Send question', subj: 'Research help request', msg: 'What do you need help with?', done: 'Thanks, your question has been sent. I will get back to you soon.' },
+  collab: { t: 'Propose a collaboration', sub: 'Share a short outline of the idea and how we might work together.', btn: 'Send proposal', subj: 'Collaboration proposal', msg: 'Your idea or proposal', done: 'Thanks, your proposal has been sent. I will be in touch soon.' }
+ };
+ let mode = 'cv';
+ const openDlg = (e, m) => {
+  e.preventDefault(); mode = m; const c = MODES[m];
+  document.getElementById('cvdlg-t').textContent = c.t;
+  form.querySelector('.dl-sub').textContent = c.sub;
+  form.querySelector('[type=submit]').textContent = c.btn;
+  const msg = form.querySelector('.msg'); msg.hidden = !c.msg; if (c.msg) msg.querySelector('.msg-l').textContent = c.msg;
+  document.getElementById('done-sub').textContent = c.done;
+  document.getElementById('cvlink').hidden = m !== 'cv';
+  done.querySelector('h2').textContent = 'Thank you';
+  form.hidden = false; done.hidden = true; err.hidden = true;
+  dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
+ };
+ document.querySelectorAll('[data-cv]').forEach(a => a.addEventListener('click', e => openDlg(e, 'cv')));
+ document.querySelectorAll('[data-form]').forEach(b => b.addEventListener('click', e => openDlg(e, b.dataset.form)));
+ dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open')));
+ form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  const email = (d.email || '').trim(), phone = (d.phone || '').replace(/[^\d+]/g, '');
+  const bad = m => { err.textContent = m; err.hidden = false; };
+  if (!d.name.trim()) return bad('Please enter your name.');
+  if (!email && !phone) return bad('Please enter an email address or a phone number.');
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad('That email address does not look right.');
+  if (!email && phone.replace('+', '').length < 8) return bad('That phone number looks too short.');
+  if (MODES[mode].msg && !(d.message || '').trim()) return bad('Please add a short message.');
+  if (d._honey) return;
+  const btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+   await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ _subject: MODES[mode].subj + ' from ' + d.name.trim(), request: MODES[mode].subj, _template: 'table', _captcha: 'false', name: d.name.trim(), email: email || '(not given)', phone: d.phone || '(not given)', organisation: d.organisation || '', message: d.message || '' }) });
+  } catch (x) { /* never block the visitor if the mail service is down */ }
+  btn.disabled = false; btn.textContent = MODES[mode].btn; if (mode !== 'cv') form.reset();
+  form.hidden = true; done.hidden = false;
+ });
  const links = [...list.querySelectorAll('a')];
  const spy = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
