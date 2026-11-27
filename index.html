@@ -244,7 +244,7 @@ button.btn{font-family:var(--sans);cursor:pointer}
     <li><a href="#publications">Publications</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#education">Education</a></li>
-    <li class="nav-gal" hidden><a href="#gallery">Gallery</a></li>
+    <li class="nav-gal"><a href="#gallery">Gallery</a></li>
     <li><a href="#contact">Contact</a></li>
    </ul>
   </nav>
@@ -405,7 +405,7 @@ button.btn{font-family:var(--sans);cursor:pointer}
   </div>
  </div></section>
 
- <section id="gallery" hidden><div class="wrap sec">
+ <section id="gallery"><div class="wrap sec">
   <h2>Gallery</h2>
   <div id="albums"></div>
  </div></section>
@@ -527,7 +527,7 @@ button.btn{font-family:var(--sans);cursor:pointer}
  // Captions are optional: fill in the matching line in `captions`. Missing files are skipped,
  // and the Gallery section stays hidden until at least one photo exists.
  const GALLERY = [
-  { folder: 'assets/gallery/apccas-2026', max: 12,
+  { folder: 'assets/gallery/apccas-2026', max: 8,
     title: 'IEEE APCCAS 2026', where: 'Fukuoka, Japan',
     note: 'Paper: “1.8 V LDO with 71.713 mV dropout and 0.336 µA quiescent current for implantable pacemaker SoC.”',
     captions: [
@@ -553,18 +553,17 @@ button.btn{font-family:var(--sans);cursor:pointer}
   lb.querySelector('figcaption').textContent = [b.dataset.cap, b.dataset.album].filter(Boolean).join(' · ');
  };
  GALLERY.forEach(a => {
-  const sec = document.createElement('div'); sec.className = 'album'; sec.hidden = true;
+  const sec = document.createElement('div'); sec.className = 'album';
   sec.innerHTML = '<div class="album-h"><h3>' + esc(a.title) + '</h3><span>' + esc(a.where) + '</span></div>' +
    (a.note ? '<p class="album-note">' + esc(a.note) + '</p>' : '') + '<div class="photos"></div>';
   const grid = sec.querySelector('.photos');
   for (let n = 1; n <= a.max; n++) {
    const src = a.folder + '/' + n + '.jpg', cap = a.captions[n - 1] || '';
-   const b = document.createElement('button'); b.type = 'button'; b.className = 'ph'; b.hidden = true;
+   const b = document.createElement('button'); b.type = 'button'; b.className = 'ph';
    b.dataset.full = src; b.dataset.cap = cap; b.dataset.album = a.title + ', ' + a.where;
    b.setAttribute('aria-label', 'Open photo' + (cap ? ': ' + cap : ' ' + n));
-   const img = new Image(); img.loading = 'lazy'; if (a.focus && a.focus[n]) img.style.objectPosition = a.focus[n]; img.alt = cap || (a.title + ' photo ' + n);
-   img.onload = () => { b.hidden = false; sec.hidden = false; document.getElementById('gallery').hidden = false; document.querySelector('.nav-gal').hidden = false; };
-   img.onerror = () => b.remove();
+   const img = new Image(); if (a.focus && a.focus[n]) img.style.objectPosition = a.focus[n]; img.alt = cap || (a.title + ' photo ' + n);
+      img.onerror = () => { b.remove(); if (!document.querySelector('#albums .ph')) { document.getElementById('gallery').hidden = true; document.querySelector('.nav-gal').hidden = true; } };
    img.src = src; b.appendChild(img);
    if (cap) { const c = document.createElement('span'); c.className = 'cap'; c.textContent = cap; b.appendChild(c); }
    b.addEventListener('click', () => { shown = [...document.querySelectorAll('#albums .ph')]; lbShow(shown.filter(x => !x.hidden).indexOf(b)); lb.showModal(); });
