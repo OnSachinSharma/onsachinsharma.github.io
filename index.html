@@ -527,7 +527,7 @@ button.btn{font-family:var(--sans);cursor:pointer}
  // Captions are optional: fill in the matching line in `captions`. Missing files are skipped,
  // and the Gallery section stays hidden until at least one photo exists.
  const GALLERY = [
-  { folder: 'assets/gallery/apccas-2026', max: 4,
+  { folder: 'assets/gallery/apccas-2026', max: 4, version: 4,
     title: 'IEEE APCCAS 2026', where: 'Fukuoka, Japan',
     note: 'Paper: “1.8 V LDO with 71.713 mV dropout and 0.336 µA quiescent current for implantable pacemaker SoC.”',
     captions: ['', '', '', ''],
@@ -549,7 +549,7 @@ button.btn{font-family:var(--sans);cursor:pointer}
    (a.note ? '<p class="album-note">' + esc(a.note) + '</p>' : '') + '<div class="photos"></div>';
   const grid = sec.querySelector('.photos');
   for (let n = 1; n <= a.max; n++) {
-   const src = a.folder + '/' + n + '.jpg', cap = a.captions[n - 1] || '';
+   const src = a.folder + '/' + n + '.jpg?v=' + (a.version || 1), cap = a.captions[n - 1] || '';
    const b = document.createElement('button'); b.type = 'button'; b.className = 'ph';
    b.dataset.full = src; b.dataset.cap = cap; b.dataset.album = a.title + ', ' + a.where;
    b.setAttribute('aria-label', 'Open photo' + (cap ? ': ' + cap : ' ' + n));
