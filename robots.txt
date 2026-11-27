@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://onsachinsharma.github.io/sitemap.xml

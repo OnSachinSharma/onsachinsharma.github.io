@@ -1,117 +1,390 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Academic and research portfolio of Sachin Sharma, PhD Research Scholar at IIT Jammu, working on ultra-low-power analog and mixed-signal VLSI for biomedical applications.">
-  <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Sachin Sharma | VLSI Research Portfolio">
-  <meta property="og:description" content="Research in analog and mixed-signal VLSI, biomedical integrated circuits, digital design and FPGA systems.">
-  <meta property="og:type" content="website">
-  <title>Sachin Sharma | VLSI Research Portfolio</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sachin Sharma | VLSI Researcher, IIT Jammu</title>
+<meta name="description" content="Sachin Sharma is a PhD research scholar at IIT Jammu working on ultra-low-power analog and mixed-signal CMOS circuits for implantable biomedical devices.">
+<meta name="author" content="Sachin Sharma">
+<link rel="canonical" href="https://onsachinsharma.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://onsachinsharma.github.io/">
+<meta property="og:title" content="Sachin Sharma | VLSI Researcher, IIT Jammu">
+<meta property="og:description" content="Ultra-low-power analog and mixed-signal CMOS circuits for implantable biomedical devices.">
+<meta property="og:image" content="https://onsachinsharma.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="artifact-thumbnail" href="assets/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Sachin Sharma","url":"https://onsachinsharma.github.io/",
+"jobTitle":"PhD Research Scholar","affiliation":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Jammu"},
+"alumniOf":[{"@type":"CollegeOrUniversity","name":"Panjab University"},{"@type":"CollegeOrUniversity","name":"Moradabad Institute of Technology"}],
+"knowsAbout":["Analog IC design","Mixed-signal VLSI","Biomedical integrated circuits","Low-power CMOS","RISC-V"],
+"email":"mailto:sachinsharmace@gmail.com",
+"sameAs":["https://scholar.google.com/citations?user=GB6ijqcAAAAJ","https://orcid.org/0009-0002-9818-4110","https://www.scopus.com/authid/detail.uri?authorId=57207871323","https://www.linkedin.com/in/sachin-sharma-ln/"]}
+</script>
+<style>
+/* VOICE: formal, calm, academic.
+   IDEA: a faculty-style homepage: tinted hero band with name, role, institution and portrait.
+   PICTURE: framed headshot (assets/profile.jpg), initials until it exists.
+   COLOUR and TYPE: white and soft blue-grey, deep navy text and buttons, bright blue accent rule; Helvetica/Arial sans throughout.
+   LAYOUT: sticky nav, hero band, then centered single-column sections with an underlined heading. */
+:root{color-scheme:light dark;--sans:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;
+ --bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#5a6170,#9aa1ae);
+ --line:light-dark(#e3e6ec,#262b35);--soft:light-dark(#f6f7f9,#151922);--blue:light-dark(#0b4f8a,#7fb3e6);--red:light-dark(#c1121f,#ff6b74);--acc:light-dark(#2563eb,#6ea8ff);--navy:light-dark(#0f2350,#cfe0ff);--head:light-dark(#1e293b,#e8eaef);--tint:light-dark(#e2e7f0,#161c27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--sans);font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,20px)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;background:var(--bg);padding:8px 12px;z-index:9}
+
+.brand:hover{text-decoration:none}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:44px;color:var(--ink);font-size:18px;cursor:pointer}
+
+
+.prose p{margin:0 0 16px;max-width:40em}.prose p:last-child{margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:28px}
+.facts div{background:var(--bg);padding:16px 18px}
+.facts b{display:block;font-family:var(--sans);font-size:22px;font-weight:500}
+.facts span{font-size:13.5px;color:var(--mute)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px}
+.item h3{font-size:18px;font-weight:600;line-height:1.3;margin-bottom:6px}
+.item p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:12.5px;padding:2px 9px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
+
+.pubs{list-style:none;margin:0;padding:0;counter-reset:p}
+.pubs li{counter-increment:p;position:relative;padding:0 0 22px 40px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.pubs li:last-child{border:0;margin:0;padding-bottom:0}
+.pubs li::before{content:"[" counter(p) "]";position:absolute;left:0;top:1px;color:var(--mute);font-size:14px}
+.pubs h3{font-weight:600;font-size:17.5px;line-height:1.4;margin-bottom:6px}
+.pubs .au{margin:0;font-size:15px}.pubs .au b{font-weight:600}
+.pubs .ve{margin:2px 0 0;font-size:15px;color:var(--mute);font-style:italic}
+.st{display:inline-block;font-size:12.5px;font-weight:500;padding:1px 9px;border-radius:99px;margin-top:8px;margin-right:8px}
+.st.ok{color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.st.rv{color:var(--mute);background:var(--soft)}
+
+.rows{display:grid;gap:22px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px}
+.row time,.row .when{color:var(--mute);font-size:14.5px;white-space:nowrap;padding-top:2px}
+.row h3{font-weight:600;font-size:17.5px;line-height:1.35}
+.row p{margin:3px 0 0;color:var(--mute);font-size:15px}
+.sub{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--navy);margin:40px 0 16px;letter-spacing:.01em}
+.sub:first-child{margin-top:0}
+ul.plain{margin:0;padding-left:18px}ul.plain li{margin-bottom:6px}
+
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px}
+.skills h3{font-family:var(--sans);font-size:14px;font-weight:600;margin-bottom:6px}
+.skills p{margin:0;color:var(--mute);font-size:15px}
+
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.contact a{display:block;border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--ink)}
+.contact a:hover{border-color:var(--blue);text-decoration:none}
+.contact small{display:block;color:var(--mute);font-size:13px}
+.contact span{overflow-wrap:anywhere;font-size:15px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+
+.profiles{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:13px}
+
+.masthead{text-align:center;padding:30px 20px 18px;background:var(--bg)}
+.mh-name{margin:0;font-size:30px;font-weight:700;color:var(--head);letter-spacing:-.01em}
+.mh-role{margin:10px 0 0;font-size:15px;color:var(--mute)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.brand{font-size:16px;font-weight:700;color:var(--head)}
+nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0}
+nav a{position:relative;display:block;padding:16px 10px;color:var(--mute);font-size:13.5px}
+nav a:hover{color:var(--head);text-decoration:none}
+nav a.on{color:var(--head)}
+nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--navy)}
+.heroband{background:linear-gradient(120deg,var(--tint) 0%,color-mix(in srgb,var(--tint) 75%,var(--bg)) 100%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(48px,6vw,72px);padding-bottom:clamp(56px,7vw,84px)}
+.hero h1{font-size:clamp(38px,4.6vw,48px);font-weight:700;line-height:1.1;color:var(--head);letter-spacing:-.01em}
+.role{font-size:19px;color:color-mix(in srgb,var(--head) 75%,var(--tint));margin:14px 0 0}
+.inst{font-size:14.5px;color:var(--mute);margin:12px 0 28px}
+.tagline{background:color-mix(in srgb,var(--navy) 6%,transparent);border-radius:8px;padding:20px 20px;max-width:32em;font-size:14.5px;line-height:1.65;margin-bottom:26px}
+.tagline b{color:var(--navy);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding:0 13px;border-radius:6px;font-size:12.5px;font-weight:500;border:1px solid var(--line);background:var(--bg);color:var(--navy);transition:box-shadow .15s}
+.btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover{text-decoration:none;box-shadow:0 4px 12px -6px rgba(15,35,80,.4)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.ghost{background:none;border-color:transparent;padding:0 8px}.btn.ghost:hover{box-shadow:none;text-decoration:underline}
+.photo{position:relative;justify-self:center;width:200px;aspect-ratio:1}
+.photo::before{content:"";position:absolute;inset:-4px -4px 4px 4px;border-radius:10px;background:color-mix(in srgb,var(--navy) 22%,var(--tint));transform:rotate(1.5deg)}
+.photo .card{position:relative;width:100%;height:100%;border-radius:10px;background:linear-gradient(160deg,#fff,#eef2f7);border:4px solid #fff;box-shadow:0 18px 36px -16px rgba(15,35,80,.45);display:grid;place-items:center;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.initials{font-size:56px;font-weight:700;color:#b6c0cf}
+section{padding:clamp(48px,6vw,72px) 0;background:var(--bg)}
+section+section{border-top:1px solid var(--line)}
+.sec{max-width:680px}
+.sec>h2{font-size:clamp(26px,3vw,30px);font-weight:700;color:var(--head);line-height:1.2;margin-bottom:28px}
+.sec>h2::after{content:"";display:block;width:48px;height:3px;border-radius:2px;background:var(--acc);margin-top:14px}
+
+.news{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.news li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:20px}
+.news time{color:var(--mute);font-size:14.5px;white-space:nowrap;padding-top:1px}
+.news b{font-weight:600}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.proj article{display:grid;grid-template-columns:1fr;align-content:start;gap:10px;padding:22px 22px 20px;border:1px solid var(--line);border-radius:12px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.proj article:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line));transform:translateY(-2px);box-shadow:0 8px 24px -14px color-mix(in srgb,var(--blue) 40%,transparent)}
+.fig-n{font-family:var(--sans);font-size:26px;line-height:1.15;color:var(--blue);white-space:nowrap}
+.fig-n small{font-size:14px}.fig-n sub{font-size:15px;line-height:0}
+.proj h3{font-weight:600;font-size:17px;line-height:1.3;margin-bottom:6px}
+.proj p{margin:0;color:var(--mute);font-size:14.5px}
+.mail{position:relative}.mail a{height:100%;padding-right:76px}
+.copy{position:absolute;top:10px;right:10px;font:500 12.5px var(--sans);color:var(--blue);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;min-height:30px}
+.copy:hover{border-color:var(--blue)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:760px){nav a.on::after{display:none}.masthead{padding:20px 16px 10px}.mh-name{font-size:24px}}
+@media(max-width:600px){.proj{grid-template-columns:1fr}.proj article{grid-template-columns:1fr;gap:8px}.news li{grid-template-columns:1fr;gap:0}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.proj article{transition:none}}
+@media print{header,.btns,.copy,footer a{display:none}body{font-size:11pt}section{padding:14px 0;break-inside:avoid-page}.hero{padding:0 0 12px;grid-template-columns:1fr}.sec{grid-template-columns:140px 1fr}.sec>h2{position:static}.reveal{opacity:1;transform:none}a{color:inherit}.proj article{break-inside:avoid}}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}.photo{grid-row:1;justify-self:start;width:140px}.initials{font-size:40px}
+ nav ul{gap:18px}
+ .sec{grid-template-columns:1fr;gap:20px}.sec>h2{position:static}
+}
+@media(max-width:760px){
+ .menu{display:block}
+ nav ul{display:none;position:absolute;left:0;right:0;top:56px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,20px) 16px}
+ nav ul.open{display:flex}nav li a{display:block;padding:10px 0;font-size:16px}
+}
+@media(max-width:600px){
+ body{font-size:16px}.lede{font-size:17px}
+ .grid2,.skills,.contact{grid-template-columns:1fr}
+ .facts{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr;gap:2px}
+ .pubs li{padding-left:32px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Sachin Sharma home"><span class="brand-mark">SS</span><span>Sachin Sharma<span class="brand-sub">Research & Engineering</span></span></a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
-      <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#conferences">Conferences</a><a href="#leadership">Leadership</a><a href="#experience">CV</a><a href="#contact" class="nav-contact">Contact</a>
-      </nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="masthead"><p class="mh-name">Sachin Sharma</p><p class="mh-role">PhD Research Scholar at IIT Jammu</p></div>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top">Sachin Sharma</a>
+  <nav aria-label="Primary">
+   <button class="menu" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu">☰</button>
+   <ul id="nav-list">
+    <li><a href="#top">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+ <div class="heroband" id="top">
+  <div class="wrap hero">
+   <div>
+    <h1>Sachin Sharma</h1>
+    <p class="role">PhD Research Scholar, Electrical Engineering</p>
+    <p class="inst">Indian Institute of Technology Jammu</p>
+    <div class="tagline"><b>Ultra-low-power analog and mixed-signal CMOS design</b> for implantable biomedical devices, from amplifiers, references and regulators to the digital control and telemetry of a pacemaker system-on-chip.</div>
+    <div class="btns">
+     <a class="btn primary" href="#research">View research <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg></a>
+     <a class="btn" href="assets/Sachin_Sharma_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg> Download CV (PDF)</a>
+     <a class="btn ghost" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg> Contact</a>
     </div>
-  </header>
+    <div class="profiles">
+     <a href="https://scholar.google.com/citations?hl=en&amp;user=GB6ijqcAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+     <a href="https://orcid.org/0009-0002-9818-4110" target="_blank" rel="noopener">ORCID</a>
+     <a href="https://www.scopus.com/authid/detail.uri?authorId=57207871323" target="_blank" rel="noopener">Scopus</a>
+     <a href="https://www.linkedin.com/in/sachin-sharma-ln/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+   </div>
+   <div class="photo"><div class="card">
+    <span class="initials" aria-hidden="true">SS</span>
+    <img src="assets/profile.jpg" alt="Portrait of Sachin Sharma" width="400" height="400" onerror="this.remove()">
+   </div></div>
+  </div>
+ </div>
 
-  <main id="main">
-    <section class="hero section" id="home">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="pulse"></span> ACADEMIC & RESEARCH PORTFOLIO</p>
-          <h1>Designing low-power circuits for <span>meaningful impact.</span></h1>
-          <p class="hero-lead">I am Sachin Sharma, a PhD Research Scholar at the Indian Institute of Technology Jammu. My work focuses on analog and mixed-signal CMOS circuit design for biomedical applications, including an implantable pacemaker system-on-chip.</p>
-          <div class="hero-tags"><span>Analog & Mixed-Signal VLSI</span><span>Biomedical ICs</span><span>Digital Design</span></div>
-          <div class="hero-actions"><a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="assets/Sachin_Sharma_CV.pdf" target="_blank" rel="noopener">View curriculum vitae <span aria-hidden="true">↓</span></a></div>
-          <div class="hero-meta"><span><i class="meta-dot"></i> IIT Jammu, India</span><span><i class="meta-dot"></i> PhD Research Scholar</span></div>
-        </div>
-        <div class="hero-visual" aria-label="Abstract integrated circuit illustration">
-          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-          <div class="chip-card"><div class="chip-top"><span class="chip-led"></span><span>iC / LOW POWER</span><span class="chip-code">180 nm</span></div><div class="chip-core"><div class="chip-lines"></div><div class="chip-symbol">∿</div><div class="chip-label">ANALOG<br>× DIGITAL</div></div><div class="chip-bottom"><span>BIOMEDICAL SYSTEMS</span><span>01 — 05</span></div></div>
-          <div class="float-note note-a"><span class="note-icon">↗</span><span><b>Ultra-low power</b><small>CMOS circuit design</small></span></div>
-          <div class="float-note note-b"><span class="note-icon">⌁</span><span><b>Mixed-signal</b><small>Biomedical applications</small></span></div>
-          <div class="visual-caption">FROM TRANSISTOR-LEVEL DESIGN TO SYSTEMS</div>
-        </div>
-      </div>
-      <div class="container hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 / 09</span></div>
-    </section>
+ <section id="about"><div class="wrap sec">
+  <h2>About Me</h2>
+  <div class="prose">
+   <p>I am a PhD research scholar in the Department of Electrical Engineering at IIT Jammu, working on the <strong>Implantable Pacemaker (iPACE) Chip</strong> project under the C2S Programme of the Ministry of Electronics and Information Technology (MeitY), Government of India.</p>
+   <p>My research centres on low-power analog and mixed-signal CMOS building blocks: operational transconductance amplifiers, bandgap references and low-dropout regulators. I also work on the telemetry and digital control architecture of implantable devices.</p>
+   <p>Before my PhD, I completed an M.E. in Power Systems at Panjab University, Chandigarh, and a B.Tech in Electrical Engineering at Moradabad Institute of Technology.</p>
+   <div class="facts">
+    <div><b>9.77 / 10</b><span>PhD coursework CGPA</span></div>
+    <div><b>5 years</b><span>GATE EE qualified, 2019–2023</span></div>
+    <div><b>UPSC ESE</b><span>Mains qualified, 2023</span></div>
+   </div>
+  </div>
+ </div></section>
 
-    <section class="quick-facts" aria-label="Profile highlights"><div class="container facts-grid"><div><strong>PhD</strong><span>VLSI · IIT Jammu</span></div><div><strong>9.77/10</strong><span>PhD coursework CGPA</span></div><div><strong>5×</strong><span>GATE EE qualified · 2019–2023</span></div><div><strong>4</strong><span>Research papers / manuscripts listed</span></div></div></section>
+ <section id="news"><div class="wrap sec">
+  <h2>News</h2>
+  <ul class="news">
+   <li><time>Dec 2026</time><span>Presenting a low-power five-stage RISC-V processor for pacemaker SoCs at <b>iSES 2026</b>, NIT Goa (15–17 December).</span></li>
+   <li><time>2026</time><span>Paper on a 1.8 V, 0.336 µA quiescent-current LDO accepted at <b>IEEE APCCAS 2026</b>, Fukuoka, Japan.</span></li>
+   <li><time>2026</time><span>Multiple and variable reference voltage generator published in <b>Integrated Circuits and Systems</b>.</span></li>
+   <li><time>2025</time><span>Appointed Vice-Chair of the IEEE Student Branch Chapter at IIT Jammu.</span></li>
+  </ul>
+ </div></section>
 
-    <section class="profile-strip" aria-label="Academic profiles"><div class="container profile-strip-inner"><span class="profile-strip-label">ACADEMIC PROFILES</span><a class="profile-pending" href="https://scholar.google.com/citations?hl=en&amp;user=GB6ijqcAAAAJ" target="_blank" rel="noopener"><strong>Google Scholar ↗</strong><span>View publications and citations</span></a><a href="https://orcid.org/0009-0002-9818-4110" target="_blank" rel="noopener">ORCID ↗</a><a href="https://www.scopus.com/authid/detail.uri?authorId=57207871323" target="_blank" rel="noopener">Scopus Author ID ↗</a><a href="https://www.linkedin.com/in/sachin-sharma-ln/" target="_blank" rel="noopener">LinkedIn ↗</a></div></section>
+ <section id="research"><div class="wrap sec">
+  <h2>Research</h2>
+  <div class="grid2">
+   <div class="item"><h3>Analog and mixed-signal IC design</h3><p>CMOS analog building blocks, subthreshold techniques, amplifiers, voltage references and power management.</p><div class="tags"><span>OTA</span><span>BGR</span><span>LDO</span></div></div>
+   <div class="item"><h3>Biomedical integrated circuits</h3><p>Low-power circuits for implantable systems, with a focus on pacemaker sensing and system integration.</p><div class="tags"><span>iPACE</span><span>AFE</span><span>SoC</span></div></div>
+   <div class="item"><h3>Digital systems and VLSI</h3><p>RTL design, digital architecture, processor implementation, protocol control and verification.</p><div class="tags"><span>Verilog</span><span>RISC-V</span><span>RTL</span></div></div>
+   <div class="item"><h3>Implant telemetry</h3><p>Near-field inductive communication and low-data-rate control and data-transfer architecture for implants.</p><div class="tags"><span>Inductive link</span><span>CRC-8</span><span>FSM</span></div></div>
+  </div>
+ </div></section>
 
-    <section class="section section-light" id="about"><div class="container two-col">
-      <div class="section-intro"><p class="eyebrow dark-eyebrow">01 — ABOUT ME</p><h2>Research-driven. <span>Engineering-focused.</span></h2><p class="section-lead">I work at the intersection of low-power integrated circuit design and biomedical systems.</p></div>
-      <div class="about-copy"><p>I am a PhD Research Scholar in the Department of Electrical Engineering at IIT Jammu, working on the <strong>Implantable Pacemaker (iPACE) Chip</strong> project under the C2S Programme, Ministry of Electronics and Information Technology (MeitY), Government of India.</p><p>My research centres on low-power analog and mixed-signal CMOS building blocks, including operational transconductance amplifiers, bandgap reference circuits and low-dropout regulators. I also work on telemetry and digital control architecture for implantable biomedical devices.</p><p>My academic background includes an M.E. in Power System from Panjab University, Chandigarh, and a B.Tech in Electrical Engineering from Moradabad Institute of Technology.</p><a class="text-link" href="assets/Sachin_Sharma_CV.pdf" target="_blank" rel="noopener">Download my CV <span>↗</span></a></div>
-    </div></section>
+ <section id="publications"><div class="wrap sec">
+  <h2>Publications</h2>
+  <div>
+   <ol class="pubs">
+    <li><h3>1.8 V LDO with 71.713 mV dropout and 0.336 µA quiescent current for implantable pacemaker SoC</h3>
+     <p class="au"><b>Sachin Sharma</b>, Ashraf Ansari, Ambika Prasad Shah</p>
+     <p class="ve">IEEE Asia Pacific Conference on Circuits and Systems (APCCAS), 2026</p>
+     <span class="st ok">Accepted</span></li>
+    <li><h3>A low-power CMOS-based multiple and variable reference voltage generator circuit</h3>
+     <p class="au">R. Khola, <b>S. Sharma</b>, A. P. Shah</p>
+     <p class="ve">Integrated Circuits and Systems (ICAS), 2026</p>
+     <span class="st ok">Published</span><a href="https://doi.org/10.23919/ICS.2026.3660786" target="_blank" rel="noopener">DOI: 10.23919/ICS.2026.3660786</a></li>
+    <li><h3>A 1.158 µW dual-output, 33.45/47.07 ppm/°C and 0.184/0.037 %/V, resistor-less CMOS bandgap reference for implantable devices</h3>
+     <p class="au">Ashraf Ansari, <b>Sachin Sharma</b>, Ambika Prasad Shah</p>
+     <p class="ve">IEEE Transactions on Very Large Scale Integration (VLSI) Systems</p>
+     <span class="st rv">Under review</span></li>
+    <li><h3>Leakage power attack-resilient 1 Kb split 8T SRAM architecture with enhanced half-select stability</h3>
+     <p class="au">Sandeep Kour, <b>Sachin Sharma</b>, Ambika Prasad Shah</p>
+     <p class="ve">IEEE Transactions on Circuits and Systems II: Express Briefs</p>
+     <span class="st rv">Under review</span></li>
+   </ol>
+  </div>
+ </div></section>
 
-    <section class="section section-dark" id="research"><div class="container"><div class="section-heading"><div><p class="eyebrow">02 — RESEARCH INTERESTS</p><h2>Where my research <span>is focused.</span></h2></div><p class="heading-note">Low-power design techniques for reliable, energy-constrained biomedical electronics.</p></div>
-      <div class="research-grid">
-        <article class="research-card"><span class="card-index">01</span><div class="research-icon">∿</div><h3>Analog & Mixed-Signal IC Design</h3><p>CMOS analog building blocks, subthreshold circuit techniques, amplifiers, voltage references and power management.</p><div class="mini-tags"><span>OTA</span><span>BGR</span><span>LDO</span></div></article>
-        <article class="research-card"><span class="card-index">02</span><div class="research-icon">⌁</div><h3>Biomedical Integrated Circuits</h3><p>Low-power circuit design for implantable systems, with a focus on pacemaker sensing and system integration.</p><div class="mini-tags"><span>iPACE</span><span>AFE</span><span>SoC</span></div></article>
-        <article class="research-card"><span class="card-index">03</span><div class="research-icon">⌘</div><h3>Digital Systems & VLSI</h3><p>RTL design, digital architecture, processor implementation, protocol control and verification.</p><div class="mini-tags"><span>Verilog</span><span>RISC-V</span><span>RTL</span></div></article>
-        <article class="research-card"><span class="card-index">04</span><div class="research-icon">⌖</div><h3>Implant Telemetry</h3><p>Near-field inductive communication concepts and low-data-rate control and data-transfer architecture for implantable devices.</p><div class="mini-tags"><span>Inductive link</span><span>CRC-8</span><span>FSM</span></div></article>
-      </div>
-    </div></section>
+ <section id="projects"><div class="wrap sec">
+  <h2>Projects</h2>
+  <div>
+   <h3 class="sub">Analog and mixed-signal</h3>
+   <div class="proj">
+    <article><div class="fig-n">1.158 <small>µW</small></div><div><h3>Resistor-less dual-output bandgap reference</h3><p>CMOS reference for implantable devices with 1.232 V and 0.820 V outputs.</p><div class="tags"><span>180 nm CMOS</span><span>Under review, TVLSI</span></div></div></article>
+    <article><div class="fig-n">0.336 <small>µA</small></div><div><h3>1.8 V low-dropout regulator</h3><p>Low-quiescent-current LDO for a pacemaker SoC with 71.713 mV dropout.</p><div class="tags"><span>180 nm CMOS</span><span>APCCAS 2026</span></div></div></article>
+    <article><div class="fig-n">OTA</div><div><h3>Low-power OTA for a biomedical front end</h3><p>Telescopic-cascode OTA with an NMOS input pair in subthreshold operation.</p><div class="tags"><span>SCL 180 nm</span><span>Analog front end</span></div></div></article>
+    <article><div class="fig-n">V<sub>REF</sub></div><div><h3>Multiple and variable reference generator</h3><p>Low-power CMOS circuit generating multiple and variable reference voltage levels.</p><div class="tags"><span>CMOS</span><span>ICAS 2026</span></div></div></article>
+   </div>
+   <h3 class="sub">Digital and systems</h3>
+   <div class="proj">
+    <article><div class="fig-n">RV32I</div><div><h3>Five-stage pipelined RISC-V processor</h3><p>Low-power RV32I core designed for an implantable pacemaker SoC.</p><div class="tags"><span>Verilog</span><span>iSES 2026</span></div></div></article>
+    <article><div class="fig-n">CRC-8</div><div><h3>Pacemaker telemetry controller</h3><p>RTL for implant-side and external-side communication: framing, command decoding, CRC-8 checking and data selection.</p><div class="tags"><span>Verilog</span><span>FSM</span></div></div></article>
+    <article><div class="fig-n">8T</div><div><h3>Attack-resilient split 8T SRAM</h3><p>1 Kb SRAM resilient to leakage-power attacks, with improved half-select stability.</p><div class="tags"><span>SRAM</span><span>Under review, TCAS-II</span></div></div></article>
+    <article><div class="fig-n">FPGA</div><div><h3>FPGA verification on Basys 3</h3><p>Hardware verification of controller interfaces using switches, serial loopback and clock-generation changes.</p><div class="tags"><span>Vivado</span><span>Basys 3</span></div></div></article>
+   </div>
+  </div>
+ </div></section>
 
-    <section class="section section-light" id="projects"><div class="container"><div class="section-heading"><div><p class="eyebrow dark-eyebrow">03 — SELECTED PROJECTS</p><h2>Engineering work, <span>in practice.</span></h2></div><p class="heading-note dark-note">A selection of circuit-design and digital-system work from my research and development activities.</p></div>
-      <div class="filter-row" role="group" aria-label="Filter projects"><button class="filter-btn active" data-filter="all">All projects</button><button class="filter-btn" data-filter="analog">Analog VLSI</button><button class="filter-btn" data-filter="biomedical">Biomedical</button><button class="filter-btn" data-filter="digital">Digital & FPGA</button></div>
-      <div class="projects-grid">
-        <article class="project-card" data-category="analog biomedical"><div class="project-top"><span class="project-type">ANALOG · BIOMEDICAL</span><span class="project-number">P01</span></div><div class="project-art art-ota"><span class="art-label">OTA</span><div class="circuit-node n1"></div><div class="circuit-node n2"></div><div class="circuit-line"></div></div><h3>Low-Power OTA for Biomedical AFE</h3><p>Telescopic-cascode OTA design using an NMOS input differential pair in subthreshold operation for a low-power biomedical analog front end.</p><div class="project-foot"><span>CMOS · SCL 180 nm</span><span>Analog design</span></div></article>
-        <article class="project-card" data-category="analog biomedical"><div class="project-top"><span class="project-type">ANALOG · REFERENCE</span><span class="project-number">P02</span></div><div class="project-art art-bgr"><span class="art-label">VREF</span><div class="wave wave-one"></div><div class="wave wave-two"></div><div class="wave wave-three"></div></div><h3>Resistor-Less Dual-Output Bandgap Reference</h3><p>Dual-output CMOS bandgap reference for implantable devices, with reported outputs of 1.232 V and 0.820 V.</p><div class="project-foot"><span>1.158 µW reported power</span><span>Published design</span></div></article>
-        <article class="project-card" data-category="analog biomedical"><div class="project-top"><span class="project-type">ANALOG · POWER</span><span class="project-number">P03</span></div><div class="project-art art-ldo"><span class="art-label">LDO</span><div class="rail rail-a"></div><div class="rail rail-b"></div><div class="rail rail-c"></div></div><h3>1.8 V Low-Dropout Regulator</h3><p>Low-quiescent-current LDO designed for an implantable pacemaker SoC, with a 1.8 V output and reported 71.713 mV dropout.</p><div class="project-foot"><span>180 nm CMOS</span><span>APCCAS 2026</span></div></article>
-        <article class="project-card" data-category="analog"><div class="project-top"><span class="project-type">ANALOG · REFERENCE</span><span class="project-number">P04</span></div><div class="project-art art-vref"><span class="art-label">VREF × N</span><div class="vref-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3>Multiple & Variable Reference Voltage Generator</h3><p>Low-power CMOS-based circuit for generating multiple and variable reference voltage levels.</p><div class="project-foot"><span>CMOS reference design</span><span>ICAS 2026</span></div></article>
-        <article class="project-card" data-category="biomedical digital"><div class="project-top"><span class="project-type">BIOMEDICAL · DIGITAL</span><span class="project-number">P05</span></div><div class="project-art art-telemetry"><span class="art-label">TELEMETRY</span><div class="coil coil-a"></div><div class="coil coil-b"></div><div class="signal-line"></div></div><h3>Implantable Pacemaker Telemetry Controller</h3><p>RTL architecture for implant-side and external-side communication, including frame handling, command decoding, CRC-8 checking and data selection.</p><div class="project-foot"><span>Verilog · FSM · CRC-8</span><span>System development</span></div></article>
-        <article class="project-card" data-category="digital"><div class="project-top"><span class="project-type">DIGITAL · PROCESSOR</span><span class="project-number">P06</span></div><div class="project-art art-risc"><span class="art-label">RV32I</span><div class="pipeline"><i>IF</i><i>ID</i><i>EX</i><i>MEM</i><i>WB</i></div></div><h3>Five-Stage Pipelined RISC-V Processor</h3><p>Low-power RV32I five-stage processor architecture developed for an implantable pacemaker SoC.</p><div class="project-foot"><span>Verilog · RV32I</span><span>iSES 2026 paper</span></div></article>
-        <article class="project-card" data-category="digital"><div class="project-top"><span class="project-type">DIGITAL · FPGA</span><span class="project-number">P07</span></div><div class="project-art art-fpga"><span class="art-label">FPGA</span><div class="fpga-grid"></div></div><h3>Basys 3 FPGA Verification</h3><p>Hardware-oriented verification of controller interfaces using switches, serial loopback and clock-generation changes.</p><div class="project-foot"><span>Vivado · Basys 3</span><span>Hardware verification</span></div></article>
-        <article class="project-card" data-category="digital"><div class="project-top"><span class="project-type">DIGITAL · MEMORY</span><span class="project-number">P08</span></div><div class="project-art art-sram"><span class="art-label">8T SRAM</span><div class="memory-cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3>Leakage Power Attack-Resilient 1 Kb Split 8T SRAM</h3><p>SRAM architecture research focused on leakage-power attack resilience and enhanced half-select stability.</p><div class="project-foot"><span>8T SRAM</span><span>Manuscript under review</span></div></article>
-      </div>
-      <p class="project-disclaimer">Project descriptions summarise research and development work. Publication status and reported performance figures are identified where available; not every project is represented as a completed or silicon-validated design.</p>
-    </div></section>
+ <section id="talks"><div class="wrap sec">
+  <h2>Conferences</h2>
+  <div class="rows">
+   <div class="row"><span class="when">Dec 2026</span><div><h3>iSES 2026, NIT Goa, India</h3><p>Paper: “Low-power five-stage RISC-V processor for implantable pacemaker SoC.” 15–17 December 2026.</p></div></div>
+   <div class="row"><span class="when">2026</span><div><h3>IEEE APCCAS 2026, Fukuoka, Japan</h3><p>Paper: “1.8 V LDO with 71.713 mV dropout and 0.336 µA quiescent current for implantable pacemaker SoC.”</p></div></div>
+  </div>
+ </div></section>
 
-    <section class="section section-dark" id="publications"><div class="container"><div class="section-heading"><div><p class="eyebrow">04 — PUBLICATIONS</p><h2>Research contributions <span>& manuscripts.</span></h2></div><p class="heading-note">Bibliographic details and statuses are reproduced from the CV provided for this portfolio.</p></div>
-      <div class="publication-list">
-        <article class="publication"><div class="pub-year">2026</div><div class="pub-body"><span class="pub-status status-published">CONFERENCE</span><h3>1.8V LDO with 71.713 mV Dropout and 0.336 µA Quiescent Current for Implantable Pacemaker SoC</h3><p>Sachin Sharma, Ashraf Ansari, Ambika Prasad Shah</p><small>IEEE Asia Pacific Conference on Circuits and Systems (APCCAS 2026)</small></div><span class="pub-arrow">↗</span></article>
-        <article class="publication"><div class="pub-year">2026</div><div class="pub-body"><span class="pub-status status-published">CONFERENCE</span><h3>A Low-Power CMOS-Based Multiple and Variable Reference Voltage Generator Circuit</h3><p>R. Khola, S. Sharma and A. P. Shah</p><small>Integrated Circuits and Systems (ICAS), 2026 · DOI: <a href="https://doi.org/10.23919/ICS.2026.3660786" target="_blank" rel="noopener">10.23919/ICS.2026.3660786</a></small></div><a class="pub-arrow" href="https://doi.org/10.23919/ICS.2026.3660786" target="_blank" rel="noopener" aria-label="Open publication DOI">↗</a></article>
-        <article class="publication"><div class="pub-year">2026</div><div class="pub-body"><span class="pub-status status-review">UNDER REVIEW</span><h3>A 1.158 µW Dual-Output, 33.45/47.07 ppm/°C and 0.184/0.037 %/V, Resistor-Less CMOS Bandgap Reference for Implantable Devices</h3><p>Ashraf Ansari, Sachin Sharma, Ambika Prasad Shah</p><small>Communicated to IEEE Transactions on Very Large Scale Integration (TVLSI) Systems</small></div><span class="pub-arrow">↗</span></article>
-        <article class="publication"><div class="pub-year">2026</div><div class="pub-body"><span class="pub-status status-review">UNDER REVIEW</span><h3>Leakage Power Attack-Resilient 1Kb Split 8T SRAM Architecture with Enhanced Half Select Stability</h3><p>Sandeep Kour, Sachin Sharma, Ambika Prasad Shah</p><small>Communicated to IEEE Transactions on Circuits and Systems II (TCAS-II)</small></div><span class="pub-arrow">↗</span></article>
-      </div>
-    </div></section>
+ <section id="education"><div class="wrap sec">
+  <h2>Education</h2>
+  <div>
+   <div class="rows">
+    <div class="row"><span class="when">2023 – now</span><div><h3>Ph.D. in VLSI</h3><p>Indian Institute of Technology Jammu · CGPA 9.77 / 10</p></div></div>
+    <div class="row"><span class="when">2021</span><div><h3>M.E. in Power Systems</h3><p>Panjab University, Chandigarh · CGPA 7.85 / 10 · 2nd rank</p></div></div>
+    <div class="row"><span class="when">2018</span><div><h3>B.Tech. in Electrical Engineering</h3><p>Moradabad Institute of Technology · 84.22% · 1st rank</p></div></div>
+   </div>
+   <h3 class="sub">Service and teaching</h3>
+   <ul class="plain">
+    <li>Vice-Chair, IEEE Student Branch Chapter, IIT Jammu (2025–2026)</li>
+    <li>Teaching assistant for Basic Electrical and Electronics, Software Tools Lab, and ASIC Design Flow</li>
+   </ul>
+   <h3 class="sub">Honours</h3>
+   <ul class="plain">
+    <li>Qualified UPSC Engineering Services Examination (Mains), 2023</li>
+    <li>Qualified GATE Electrical Engineering every year from 2019 to 2023</li>
+    <li>MHRD scholarship on the basis of GATE 2019</li>
+   </ul>
+   <h3 class="sub">Certifications</h3>
+   <ul class="plain">
+    <li>Cadence Virtuoso Schematic Editor S1: Creating Design Schematics (vIC25.1)</li>
+    <li>Public Speaking Training and Facilitator, Udemy, 2023</li>
+   </ul>
+  </div>
+ </div></section>
 
-    <section class="section section-light" id="conferences"><div class="container"><div class="section-heading"><div><p class="eyebrow dark-eyebrow">05 — CONFERENCES & ACADEMIC ENGAGEMENT</p><h2>Conferences & <span>presentations.</span></h2></div><p class="heading-note dark-note">Conference records are listed conservatively; paper acceptance is distinguished from confirmed attendance or presentation.</p></div><div class="conference-list"><article class="conference-item"><div class="conference-date">2026</div><div><span class="pub-status status-published">PAPER ACCEPTED</span><h3>IEEE Asia Pacific Conference on Circuits and Systems (APCCAS 2026)</h3><p>Fukuoka, Japan · Presented paper: “1.8V LDO with 71.713 mV Dropout and 0.336 µA Quiescent Current for Implantable Pacemaker SoC.”</p><small>Paper presentation</small></div></article><article class="conference-item"><div class="conference-date">2026</div><div><span class="pub-status status-review">UPCOMING</span><h3>12th International Symposium on Smart Electronic Systems (iSES 2026)</h3><p>15–17 December 2026 · NIT Goa, India · Paper accepted: “Low-Power Five-Stage RISC-V Processor for Implantable Pacemaker SoC.”</p><small>Scheduled conference participation; not yet attended.</small></div></article></div><p class="section-note">Other conference attendance records can be added with the event name, year, location and participation type once confirmed.</p></div></section>
+ <section id="skills"><div class="wrap sec">
+  <h2>Skills</h2>
+  <div class="skills">
+   <div><h3>EDA tools</h3><p>Cadence Virtuoso, Calibre, Cadence Genus, Innovus, NC Launch, LTspice</p></div>
+   <div><h3>Hardware and programming</h3><p>Verilog, RV32I, Vivado, C, Embedded C</p></div>
+   <div><h3>Analysis</h3><p>MATLAB, OriginLab, Linux</p></div>
+   <div><h3>Domains</h3><p>Analog CMOS, mixed-signal IC, low-power design, RTL design, FPGA verification, biomedical SoC</p></div>
+  </div>
+ </div></section>
 
-    <section class="section section-light" id="leadership"><div class="container"><div class="section-heading"><div><p class="eyebrow dark-eyebrow">06 — LEADERSHIP & SERVICE</p><h2>Professional <span>positions.</span></h2></div><p class="heading-note dark-note">Academic service and leadership activities.</p></div><article class="leadership-card"><div class="leadership-mark">IEEE</div><div><span class="pub-status status-published">LEADERSHIP ROLE</span><h3>Vice-Chair, IEEE Student Branch Chapter</h3><p>Indian Institute of Technology Jammu</p><small>Appointment term: 2025–2026</small></div></article></div></section>
+ <section id="contact"><div class="wrap sec">
+  <h2>Contact</h2>
+  <div>
+   <p style="margin:0 0 20px;max-width:40em">I am glad to hear about research collaborations, academic discussions and opportunities in analog and mixed-signal design.</p>
+   <div class="contact">
+    <div class="mail"><a href="mailto:sachinsharmace@gmail.com"><small>Email</small><span>sachinsharmace@gmail.com</span></a><button type="button" class="copy" data-copy="sachinsharmace@gmail.com" aria-label="Copy email address">Copy</button></div>
+    <a href="mailto:2023ree2021@iitjammu.ac.in"><small>Institute email</small><span>2023ree2021@iitjammu.ac.in</span></a>
+    <a href="https://www.linkedin.com/in/sachin-sharma-ln/" target="_blank" rel="noopener"><small>LinkedIn</small><span>sachin-sharma-ln</span></a>
+   </div>
+  </div>
+ </div></section>
+</main>
 
-    <section class="section section-light" id="experience"><div class="container experience-grid"><div><p class="eyebrow dark-eyebrow">07 — ACADEMIC JOURNEY</p><h2>Education & <span>experience.</span></h2><div class="timeline">
-      <div class="timeline-item"><span class="timeline-date">2023 — PRESENT</span><h3>Ph.D. in VLSI</h3><p>Indian Institute of Technology Jammu</p><small>CGPA: 9.77/10 · Department of Electrical Engineering</small></div>
-      <div class="timeline-item"><span class="timeline-date">2021</span><h3>M.E. in Power System</h3><p>Panjab University, Chandigarh</p><small>CGPA: 7.85/10 · Secured 2nd rank in the programme</small></div>
-      <div class="timeline-item"><span class="timeline-date">2018</span><h3>B.Tech. in Electrical Engineering</h3><p>Moradabad Institute of Technology</p><small>84.22% · Graduated with 1st rank</small></div>
-    </div></div><div class="experience-side"><div class="side-block"><h3>Teaching & academic support</h3><p>Teaching Assistant activities in Basic Electrical and Electronics, Software Tools Lab and ASIC Design Flow.</p></div><div class="side-block"><h3>Achievements</h3><ul><li>Qualified UPSC Engineering Services Examination (ESE) Mains, 2023.</li><li>Qualified GATE in Electrical Engineering consecutively from 2019 to 2023.</li><li>MHRD Scholarship based on GATE 2019 performance.</li></ul></div><div class="side-block"><h3>Certifications</h3><ul><li>Cadence Virtuoso Schematic Editor S1: Creating Design Schematics (vIC25.1).</li><li>Public Speaking Training and Facilitator — Udemy, January 2023.</li></ul></div></div></div></section>
+<footer><div class="wrap"><span>© <span id="year">2026</span> Sachin Sharma · Last updated November 2026</span><a href="#top">Back to top</a></div></footer>
 
-    <section class="section section-dark" id="skills"><div class="container"><div class="section-heading"><div><p class="eyebrow">08 — TECHNICAL TOOLKIT</p><h2>Tools, languages <span>& methods.</span></h2></div><p class="heading-note">Tools and skills listed in my CV, supplemented by project-specific technologies discussed in my portfolio.</p></div><div class="skills-grid">
-      <div class="skill-group"><h3>EDA & design tools</h3><div class="skill-pills"><span>Cadence Virtuoso</span><span>Calibre</span><span>Cadence Genus</span><span>Innovus</span><span>NC Launch</span><span>LTspice</span></div></div>
-      <div class="skill-group"><h3>Programming & hardware</h3><div class="skill-pills"><span>Verilog</span><span>C</span><span>Embedded C</span><span>Vivado</span><span>RV32I</span></div></div>
-      <div class="skill-group"><h3>Analysis & productivity</h3><div class="skill-pills"><span>MATLAB</span><span>OriginLab</span><span>Linux</span><span>Windows</span></div></div>
-      <div class="skill-group"><h3>Technical domains</h3><div class="skill-pills"><span>Analog CMOS</span><span>Mixed-Signal IC</span><span>Low-Power Design</span><span>RTL Design</span><span>FPGA Verification</span><span>Biomedical SoC</span></div></div>
-    </div></div></section>
-
-    <section class="contact-section" id="contact"><div class="container contact-wrap"><div><p class="eyebrow">09 — GET IN TOUCH</p><h2>Let's connect on <span>research & technology.</span></h2><p>For research collaboration, academic discussions, technical exchange or professional opportunities, feel free to get in touch.</p></div><div class="contact-links"><a href="mailto:sachinsharmace@gmail.com"><span>Email</span><strong>sachinsharmace@gmail.com ↗</strong></a><a href="https://www.linkedin.com/in/sachin-sharma-ln/" target="_blank" rel="noopener"><span>LinkedIn</span><strong>Connect professionally ↗</strong></a><a href="mailto:2023ree2021@iitjammu.ac.in"><span>Institutional email</span><strong>2023ree2021@iitjammu.ac.in ↗</strong></a></div></div></section>
-  </main>
-  <footer class="site-footer"><div class="container footer-wrap"><a class="brand footer-brand" href="#home"><span class="brand-mark">SS</span><span>Sachin Sharma<span class="brand-sub">Academic & Research Portfolio</span></span></a><span>© <span id="year"></span> Sachin Sharma. All rights reserved.</span><a href="#home" class="back-top">Back to top ↑</a></div></footer>
+<script>
+{
+ document.getElementById('year').textContent = new Date().getFullYear();
+ const btn = document.querySelector('.menu'), list = document.getElementById('nav-list');
+ btn.addEventListener('click', () => {
+  const open = list.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(open));
+ });
+ list.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  list.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+ }));
+ document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch (e) { b.textContent = 'Select and copy'; }
+  setTimeout(() => b.textContent = 'Copy', 1800);
+ }));
+ const links = [...list.querySelectorAll('a')];
+ const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+ }), {rootMargin: '-40% 0px -55% 0px'});
+ document.querySelectorAll('main section[id], #top').forEach(sec => spy.observe(sec));
+ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('section .wrap').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+ }
+}
+</script>
 </body>
 </html>
