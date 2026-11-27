@@ -527,21 +527,16 @@ button.btn{font-family:var(--sans);cursor:pointer}
  // Captions are optional: fill in the matching line in `captions`. Missing files are skipped,
  // and the Gallery section stays hidden until at least one photo exists.
  const GALLERY = [
-  { folder: 'assets/gallery/apccas-2026', max: 8,
+  { folder: 'assets/gallery/apccas-2026', max: 4,
     title: 'IEEE APCCAS 2026', where: 'Fukuoka, Japan',
     note: 'Paper: “1.8 V LDO with 71.713 mV dropout and 0.336 µA quiescent current for implantable pacemaker SoC.”',
     captions: [
-      'At IEEE APCCAS 2026, Fukuoka',
-      'At the conference venue',
       'Fukuoka Symphony Hall atrium',
       'Visiting Kyushu University',
       'By the bay in Fukuoka',
-      'Evening by the sea',
-      'Evening outdoors in Fukuoka',
-      'Exploring Fukuoka',
-      '', '', '', ''],
+      'Evening outdoors in Fukuoka'],
     // optional: where to centre each thumbnail (horizontal% vertical%)
-    focus: { 4: '88% 50%' } }
+    focus: { 2: '88% 50%' } }
  ];
  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const albumsEl = document.getElementById('albums'), lb = document.getElementById('lb');
