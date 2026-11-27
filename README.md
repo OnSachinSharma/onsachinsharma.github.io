@@ -19,6 +19,11 @@ The very first request triggers a one-time "Activate form" email from FormSubmit
 To use a different inbox, change FORM_ENDPOINT near the bottom of index.html.
 The CV lives at an unlisted file name (assets/cv-sachin-sharma-8f3k2q.pdf) so it isn't easy to guess; this is a polite gate, not real security.
 
+## Gallery
+Photos live in `assets/gallery/<album>/` named `1.jpg`, `2.jpg`, ... The section and its menu link
+stay hidden until at least one photo exists. Captions and new albums are set in the `GALLERY` list near
+the bottom of `index.html` (copy the APCCAS entry and change the folder, title and place).
+
 ## Deploy to GitHub Pages
 Replace the files in the root of the `onsachinsharma.github.io` repository with these files and commit.
 Delete the old `styles.css`, `script.js` and `assets/Sachin_Sharma_CV.pdf` (the old public CV link); they are no longer used.
